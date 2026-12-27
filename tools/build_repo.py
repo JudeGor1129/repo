@@ -11,7 +11,7 @@ Reads the Packages file produced by dpkg-scanpackages, then:
 Optional per-package overrides live in meta/<pkgid>.json:
   { "tagline": "...", "long": "markdown", "changelog": "markdown", "color": "#4ea1ff" }
 """
-import os, json, hashlib, colorsys, html
+import os, json, hashlib, colorsys, html, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 BASE   = "https://judegor1129.github.io/repo"
@@ -194,12 +194,36 @@ padding:10px 0;border-bottom:1px solid #222}}</style></head>
         f.write(htmlpage)
 
 # ---------- main ----------
+def version_greater(a, b):
+    """Debian version compare: True when a > b (dpkg-aware, falls back to string)."""
+    if a == b:
+        return False
+    try:
+        return subprocess.run(["dpkg", "--compare-versions", a, "gt", b],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    except Exception:
+        return a > b
+
 def main():
     text = open(PKGS, encoding="utf-8").read()
     pkgs = parse_packages(text)
     cards, banners = [], []
+    # Several versions of one package may live in debs/ (older versions are kept
+    # so users can roll back). Every stanza stays in Packages; the card, banner
+    # and depiction are built once from the newest version only.
+    newest = {}
     for p in pkgs:
-        pid = p["Package"]; name = p.get("Name", pid)
+        pid = p["Package"]
+        cur = newest.get(pid)
+        if cur is None or version_greater(p.get("Version",""), cur.get("Version","")):
+            newest[pid] = p
+    for p in pkgs:
+        pid = p["Package"]
+        p["Icon"]           = f"{BASE}/icons/{pid}.png"
+        p["SileoDepiction"] = f"{BASE}/depictions/{pid}.json"
+        p["Depiction"]      = f"{BASE}/depictions/{pid}.html"
+    for pid, p in newest.items():
+        name = p.get("Name", pid)
         author = p.get("Author", p.get("Maintainer",""))
         meta = {}
         mp = os.path.join(META, pid+".json")
@@ -209,9 +233,6 @@ def main():
         if not os.path.exists(os.path.join(ICONS,pid+".png")):   make_icon(pid,name,c1,c2)
         if not os.path.exists(os.path.join(BANNERS,pid+".png")): make_banner(pid,name,author,c1,c2)
         build_depiction(p, c1, meta)
-        p["Icon"]           = f"{BASE}/icons/{pid}.png"
-        p["SileoDepiction"] = f"{BASE}/depictions/{pid}.json"
-        p["Depiction"]      = f"{BASE}/depictions/{pid}.html"
         tag = meta.get("tagline", p.get("Description","").replace("\n"," "))
         cards.append((pid,name,author,p.get("Version",""),tag,hexc(c1),hexc(c2)))
         banners.append({"title":name,"package":pid,"url":f"{BASE}/banners/{pid}.png","hideShadow":False})
