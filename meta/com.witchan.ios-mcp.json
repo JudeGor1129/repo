@@ -1,0 +1,6 @@
+{
+  "color": "#7c6cff",
+  "tagline": "iOS MCP · 让 AI 通过本机回环 MCP 服务控制 iPhone（触摸、截图、无障碍树、OCR、应用管理）",
+  "long": "**iOS MCP** 在设备上提供一个仅监听 **127.0.0.1** 的 MCP（Model Context Protocol）HTTP 服务（默认端口 8090），让 AI 客户端通过本机回环地址驱动 iPhone。\n\n**主要能力**\n- 屏幕：describe_screen、get_ui_elements、screenshot、ocr_screen、get_screen_info\n- 操作：tap_screen、tap_element、long_press、swipe、input_text、type_text、wake_and_home\n- 应用与文件：list_apps、get_app_info、install_app（IPA/TIPA/DEB）、run_command、read_file 等\n- 系统：剪贴板、打开 URL、崩溃日志读取、设备信息\n\n**设置**（PreferenceLoader → iOS MCP）：服务开关、端口（1024–65535）、Debug 日志分享/清空、MCP 提示词片段复制。\n\n**说明**\n- 仅回环地址 127.0.0.1，不对外监听；首次启动/重启用可在设置里手动开关服务。\n- 包含 SpringBoard / backboardd / installd 的 AppSync 辅助插件，以及 usr/bin 下的辅助工具。\n\n**依赖**\n- mobilesubstrate\n- preferenceloader\n- roothide (>= 0.1.0)",
+  "changelog": "### 1.2.9+loopback.1\n- 首次收录到 JudeGor 源（arm64e / RootHide）\n- MCP HTTP 服务仅绑定 127.0.0.1 回环地址\n- 设置页：服务开关、端口修改、Debug 日志、MCP 提示词片段\n"
+}
