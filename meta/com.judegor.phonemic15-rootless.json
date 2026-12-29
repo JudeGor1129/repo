@@ -1,6 +1,6 @@
 {
   "color": "#3cc8a0",
-  "tagline": "连接 CarPlay 时优先使用 iPhone 麦克风，保留车机播放。 (Rootless)",
-  "long": "iOS 15 CarPlay 本机麦克风插件。连接车机时，让支持的应用优先使用 iPhone 麦克风；不强制切换扬声器，断开后恢复原选择。普通蓝牙耳机不单独触发。需要应用麦克风权限，不主动录音，不接管电话和 Siri。\n\nRootHide 版用于 iOS 15 RootHide（包名 com.judegor.phonemic15）；Rootless 版用于 iOS 15 Rootless（包名 com.judegor.phonemic15-rootless）。两版功能相同，不要同时安装。\n\n0.1.0 为测试版：静态打包与模拟路由验证通过，实车 CarPlay 行为仍需验证。部分车机可能要求输入和输出使用同一设备。",
-  "changelog": "### 0.1.0\n- 首个测试版，适配 iOS 15 Rootless。\n- 通过 AVAudioSession 优先选择 iPhone 内置麦克风，不强制输出到扬声器，断开 CarPlay 后恢复。\n- arm64 与 arm64e 双架构；需实车验证。"
+  "tagline": "iOS 15 CarPlay 本机麦克风：车机连接时优先使用 iPhone 麦，保留播放。 (Rootless)",
+  "long": "连接 CarPlay 时，让支持录音的应用优先使用 iPhone 本机麦克风，不强制切换扬声器；断开后恢复原输入偏好。普通蓝牙耳机连接不单独触发。插件不主动录音，不接管电话和 Siri。\n\nRootHide 版用于 iOS 15 RootHide（包 com.judegor.phonemic15）；Rootless 版用于 iOS 15 Rootless（包 com.judegor.phonemic15-rootless）。两版功能相同且互相冲突，不要同时安装。\n\n两版均要求 iOS 15.4 及以上，包含 arm64 与 arm64e。0.1.0 为测试版：打包和模拟路由验证通过，实车 CarPlay 行为仍需验证，部分车机可能要求输入输出使用同一设备。",
+  "changelog": "### 0.1.0-1\n- 测试版适配 iOS 15 Rootless，需 iOS 15.4 及以上。\n- CarPlay 时优先本机麦，保留扬声器路线，断开后恢复原选择。\n- 与另一版本互斥，安装即可使用；需实车验证。"
 }
