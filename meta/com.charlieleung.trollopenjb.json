@@ -1,6 +1,6 @@
 {
   "color": "#ff9f1c",
-  "tagline": "TrollOpen 分屏 · iOS 15 RootHide · 16:9 浮窗与键盘贴边",
-  "long": "TrollOpen 2.3 适用于 iOS 15 RootHide。支持 16:9 浮窗与全屏双向切换，保留侧边菜单、浮窗相机布局适配及 DirectVPN。\n\n在竖屏下开启「键盘外置」，可让 16:9 浮窗底边贴齐键盘上沿。切换键盘时跟随高度变化，收起后回到原位。手动拖动或缩放后以用户的位置为准。\n\n原版 TrollOpen：Charlie Leung。2.3 适配及维护：Judegor。\n\n依赖：ElleKit、PreferenceLoader、RootHide。安装后请注销。",
-  "changelog": "### 2.3\n- 优化 16:9 浮窗首帧与切回全屏时的尺寸同步。\n- 新增外置键盘贴边和收起归位，移动浮窗而不修改应用输入框。\n- 移除设置中的测试与调试入口，清理窗口、键盘和相机布局组件的诊断输出。\n\n### 2.0.2-2+ios15.6.0-pane\n- 整合为 iOS 15 RootHide 单包：DirectVPN + PaneLayout 相机修复\n- DirectVPN：直接在插件内连接/断开 VPN（原生 VPN 开关）\n- 合入 PaneLayout 相机修复（TOPaneLayout15），修复浮窗相机黑屏\n- 移除 R5.1–R5.4 相机实验与诊断代码，以及灵动岛/系统增强\n\n### 1.3.7\n- 越狱版适配 iOS 15+"
+  "tagline": "TrollOpen 2.3-3 · iOS 15 RootHide · 净版窗口与键盘贴边",
+  "long": "TrollOpen 2.3-3 适用于 iOS 15 RootHide。保留 16:9 浮窗与全屏双向切换、冷启动与横屏尺寸同步、Telegram 双向尺寸、浮窗相机布局适配及 DirectVPN。\n\n在竖屏下开启「键盘外置」，可让 16:9 浮窗底边贴齐键盘上沿；键盘高度变化时跟随，收起后回到原位。手动拖动或缩放后以用户的位置为准。\n\n2.3-3 恢复独立的原版键盘贴边组件，保留清理后的窗口模块：没有触摸转发探针、诊断标牌、截图诊断面板或调试设置。输入框误触和抖音全屏错位仍未解决。\n\n原版 TrollOpen：Charlie Leung。维护：Judegor。\n\n依赖：ElleKit、PreferenceLoader、RootHide。安装后请注销桌面。",
+  "changelog": "### 2.3-3\n- 恢复独立的原版键盘贴边组件（16:9 浮窗与键盘外置）。\n- 窗口模块保持净版：无触摸/事件探针、诊断标牌、截图诊断面板或调试开关。\n- 输入框误触与抖音全屏错位尚未解决。\n\n### 2.3\n- 优化 16:9 浮窗首帧与切回全屏时的尺寸同步。\n- 新增外置键盘贴边和收起归位，移动浮窗而不修改应用输入框。\n- 移除设置中的测试与调试入口，清理窗口、键盘和相机布局组件的诊断输出。\n\n### 2.0.2-2+ios15.6.0-pane\n- 整合为 iOS 15 RootHide 单包：DirectVPN + PaneLayout 相机修复\n- DirectVPN：直接在插件内连接/断开 VPN（原生 VPN 开关）\n- 合入 PaneLayout 相机修复（TOPaneLayout15），修复浮窗相机黑屏\n- 移除 R5.1–R5.4 相机实验与诊断代码，以及灵动岛/系统增强\n\n### 1.3.7\n- 越狱版适配 iOS 15+"
 }
